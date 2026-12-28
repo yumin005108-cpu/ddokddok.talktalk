@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>똑똑톡톡</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #e9edef;
+  color: #12283c;
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont,
+  "Apple SD Gothic Neo", sans-serif;
+}
+.app {
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: auto;
+  background: #f7f8fa;
+  position: relative;
+  padding-bottom: 100px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background: white;
+}
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: #11a68b;
+}
+main { padding: 24px; }
+h1 { font-size: 27px; line-height: 1.45; letter-spacing: -1px; }
+h2 { font-size: 19px; margin-top: 30px; }
+p { line-height: 1.7; color: #64748b; font-size: 14px; }
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 14px #12283c06;
+}
+.hero {
+  background: #def5ee;
+  border-radius: 24px;
+  padding: 25px;
+  margin: 24px 0;
+}
+.hero h2 { margin: 12px 0; }
+.badge {
+  display: inline-block;
+  background: #ffffffa0;
+  color: #087c68;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.primary {
+  background: #11a68b;
+  color: white;
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+.mode {
+  background: #edf1f4;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  color: #12283c;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.number {
+  font-size: 29px;
+  font-weight: 850;
+  color: #11a68b;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  border-top: 1px solid #e7ebef;
+  padding: 16px 0 max(16px, env(safe-area-inset-bottom));
+}
+nav button {
+  background: none;
+  color: #90a0ae;
+  font-size: 12px;
+}
+nav button.active {
+  color: #11a68b;
+  font-weight: bold;
+}
+.icon {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+small { color: #7b8794; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div class="logo">똑똑톡톡</div>
+    <select class="mode" id="role" onchange="render('home')">
+      <option value="student">청소년</option>
+      <option value="mentor">대학생</option>
+      <option value="center">교육기관</option>
+      <option value="company">후원기업</option>
+    </select>
+  </header>
+
+  <main id="content"></main>
+
+  <nav>
+    <button id="home" onclick="render('home')">
+      <span class="icon">⌂</span>홈
+    </button>
+    <button id="match" onclick="render('match')">
+      <span class="icon">◎</span>매칭
+    </button>
+    <button id="activity" onclick="render('activity')">
+      <span class="icon">▤</span>내 활동
+    </button>
+    <button id="profile" onclick="render('profile')">
+      <span class="icon">◉</span>마이
+    </button>
+  </nav>
+</div>
+
+<script>
+const content = document.getElementById('content');
+let applied = {};
+
+const data = {
+  student: {
+    title: '배움의 기회는<br>누구에게나 있으니까.',
+    label: '청소년 학습 지원',
+    headline: '나에게 맞는 선생님을 찾아보세요',
+    description: '학습 수준과 관심 분야에 맞는 대학생 멘토를 추천해 드려요.',
+    action: '멘토 찾아보기',
+    cards: [
+      ['수학 멘토링', '중등 수학 · 주 2회 · 무료'],
+      ['진로 탐색 멘토링', '대학생 선배와 함께하는 진로 탐색']
+    ]
+  },
+  mentor: {
+    title: '나의 경험이<br>누군가의 기회가 됩니다.',
+    label: '대학생 멘토',
+    headline: '나에게 맞는 교육 활동',
+    description: '유급 멘토링과 교육봉사 중 원하는 활동을 선택하세요.',
+    action: '활동 찾아보기',
+    cards: [
+      ['유급 멘토링', '시간당 20,000원 · 시연용 예시'],
+      ['단기 교육봉사', '4주 프로그램 · 기관 연계']
+    ]
+  },
+  center: {
+    title: '교육 프로그램 운영을<br>더 간편하게.',
+    label: '교육기관',
+    headline: '우리 기관에 필요한 멘토',
+    description: '멘토 모집부터 매칭, 출결 및 학습성과 관리까지 한 번에.',
+    action: '멘토 추천 확인',
+    cards: [
+      ['중등 수학 프로그램', '참여 청소년 5명 · 모집 중'],
+      ['프로그램 운영 현황', '출결 및 학습성과 관리']
+    ]
+  },
+  company: {
+    title: '우리의 지원이<br>만드는 더 나은 내일.',
+    label: '기업 ESG',
+    headline: '교육으로 만드는 사회적 가치',
+    description: '기업의 교육 지원이 만들어내는 변화를 확인하세요.',
+    action: '후원 프로그램 확인',
+    cards: [
+      ['교육격차 해소 프로젝트', 'SDG 4 · 양질의 교육'],
+      ['대학생 일자리 지원', 'SDG 8 · 양질의 일자리']
+    ]
+  }
+};
+
+function applyProgram(name) {
+  const role = document.getElementById('role').value;
+  applied[role] = name;
+  render('activity');
+}
+
+function render(page) {
+  const role = document.getElementById('role').value;
+  const d = data[role];
+
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+
+  if (page === 'home') {
+    content.innerHTML = `
+      <small>HULT PRIZE · DEMO</small>
+      <h1>${d.title}</h1>
+      <div class="hero">
+        <span class="badge">${d.label}</span>
+        <h2>${d.headline}</h2>
+        <p>${d.description}</p>
+        <button class="primary" onclick="render('match')">
+          ${d.action}
+        </button>
+      </div>
+      <h2>추천 프로그램</h2>
+      ${d.cards.map(c => `
+        <div class="card" onclick="render('match')">
+          <strong>${c[0]}</strong>
+          <p>${c[1]}</p>
+        </div>`).join('')}
+      <h2>함께 만드는 변화</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="number">04</div>
+          <p>양질의 교육</p>
+        </div>
+        <div class="card">
+          <div class="number">08</div>
+          <p>양질의 일자리</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="number">10</div>
+        <p>불평등 감소</p>
+      </div>`;
+  }
+
+  if (page === 'match') {
+    content.innerHTML = `
+      <h1>맞춤형 추천</h1>
+      <p>사용자의 조건을 고려한 추천 결과입니다. (시연용)</p>
+      ${d.cards.map((c, i) => `
+        <div class="card">
+          <span class="badge">추천 프로그램 ${i + 1}</span>
+          <h2>${c[0]}</h2>
+          <p>${c[1]}</p>
+          <button class="primary"
+          onclick="applyProgram('${c[0]}')">
+          ${role === 'company' ? '지원 관심 등록' : '신청하기'}
+          </button>
+        </div>`).join('')}
+      <div class="card">
+        <strong>똑똑톡톡의 매칭 원칙</strong>
+        <p>지도 역량, 학습 수요 및 일정의 적합도를 고려합니다.
+        유급 활동은 적합한 후보 중 경제적 지원이 필요한
+        대학생에게 우선 기회를 제공합니다.</p>
+      </div>`;
+  }
+
+  if (page === 'activity') {
+    content.innerHTML = `
+      <h1>내 활동</h1>
+      ${applied[role] ? `
+        <div class="card">
+          <span class="badge">신청 완료</span>
+          <h2>${applied[role]}</h2>
+          <p>신청이 등록되었습니다. 시연용 상태입니다.</p>
+        </div>` : `
+        <div class="card">
+          <p>아직 등록된 활동이 없습니다.</p>
+          <button class="primary" onclick="render('match')">
+            프로그램 찾아보기
+          </button>
+        </div>`}`;
+  }
+
+  if (page === 'profile') {
+    content.innerHTML = `
+      <h1>마이페이지</h1>
+      <div class="card">
+        <span class="badge">DEMO ACCOUNT</span>
+        <h2>${d.label} 사용자</h2>
+        <p>똑똑톡톡 프로토타입 체험 계정입니다.</p>
+      </div>
+      <div class="card">
+        <strong>서비스 소개</strong>
+        <p>청소년의 배움과 대학생의 성장을 연결합니다.</p>
+      </div>
+      <p>SWUNIKERS · HULT PRIZE 2027</p>`;
+  }
+}
+render('home');
+</script>
+</body>
+</html>
