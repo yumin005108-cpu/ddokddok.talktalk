@@ -26,16 +26,16 @@ dialog{margin:auto;border:0;width:min(92%,398px);padding:23px;border-radius:24px
 @media(prefers-reduced-motion:no-preference){main{animation:appear .16s ease-out}@keyframes appear{from{opacity:.85;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
 
 /* V4.2: typography */
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.5px;font-weight:500}
-h1{font-weight:850;letter-spacing:-1.35px}
-h2{font-weight:800;letter-spacing:-.85px}
-h3,.program-title{font-weight:800;letter-spacing:-.6px}
-p{font-size:13px;font-weight:500;letter-spacing:-.32px}
-small{font-weight:500}
-button{font-weight:750}
-.eyebrow,.section button,.link{font-weight:800}
-.cta,.secondary{font-weight:800;font-size:14px}
-nav button{font-weight:800}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.5px;font-weight:450}
+h1{font-weight:750;letter-spacing:-1.35px}
+h2{font-weight:700;letter-spacing:-.85px}
+h3,.program-title{font-weight:700;letter-spacing:-.6px}
+p{font-size:13px;font-weight:450;letter-spacing:-.32px}
+small{font-weight:450}
+button{font-weight:700}
+.eyebrow,.section button,.link{font-weight:700}
+.cta,.secondary{font-weight:700;font-size:14px}
+nav button{font-weight:700}
 </style>
 </head>
 <body>
@@ -51,13 +51,19 @@ const R=[
  {name:'후원기업',title:'함께 만드는<br>교육의 새로운 기회.',sub:'우리의 지원이 만든 변화',desc:'기업의 후원금이 학습 기회와 대학생 활동비로 연결돼요.',action:'교육 지원 성과 보기',tabs:['홈','후원 찾기','성과 보고','마이'],head:'교육 후원 프로그램'}
 ];
 const P=[
-{id:'math',name:'중등 수학 기초반',subject:'수학',level:'중등',teacher:'서윤 멘토',major:'수학교육 전공',desc:'일차방정식과 기본 개념을 차근차근 복습해요.',day:'수요일',time:'오후 5시',paid:true,rate:20000,color:'',symbol:'π',capacity:5,fee:500000},
-{id:'english',name:'영어 회화 입문반',subject:'영어',level:'초등·중등',teacher:'민준 멘토',major:'영어교육 전공',desc:'일상 속 영어 표현을 재미있게 연습해요.',day:'토요일',time:'오전 10시',paid:false,rate:0,color:'gold',symbol:'Aa',capacity:5,fee:250000},
-{id:'career',name:'나의 진로 탐색반',subject:'진로',level:'중등·고등',teacher:'하은 멘토',major:'콘텐츠 기획 전공',desc:'관심 분야를 찾아보고 진로 계획을 세워요.',day:'토요일',time:'오후 2시',paid:true,rate:20000,color:'blue',symbol:'✦',capacity:5,fee:500000}
+{id:'math',category:'교과 학습',name:'중등 수학 기초반',subject:'수학',level:'중등',teacher:'서윤 멘토',major:'수학교육 전공',desc:'일차방정식과 기본 개념을 차근차근 복습해요.',day:'수요일',time:'오후 5시',paid:true,rate:20000,color:'',symbol:'π',capacity:5,fee:500000},
+{id:'english',category:'교과 학습',name:'영어 회화 입문반',subject:'영어',level:'초등·중등',teacher:'민준 멘토',major:'영어교육 전공',desc:'일상 속 영어 표현을 재미있게 연습해요.',day:'토요일',time:'오전 10시',paid:false,rate:0,color:'gold',symbol:'Aa',capacity:5,fee:250000},
+{id:'career',category:'진로·성장',name:'나의 진로 탐색반',subject:'진로',level:'중등·고등',teacher:'하은 멘토',major:'콘텐츠 기획 전공',desc:'관심 분야를 찾아보고 진로 계획을 세워요.',day:'토요일',time:'오후 2시',paid:true,rate:20000,color:'blue',symbol:'✦',capacity:5,fee:500000},
+{id:'korean',category:'교과 학습',name:'국어 문해력 향상반',subject:'국어',level:'초등·중등',teacher:'지우 멘토',major:'국어교육 전공',desc:'짧은 글을 읽고 핵심 내용을 정리하며 표현력을 키워요.',day:'월요일',time:'오후 4시',paid:true,rate:20000,color:'gold',symbol:'한',capacity:5,fee:500000},
+{id:'science',category:'교과 학습',name:'생활 속 과학 탐구반',subject:'과학',level:'초등·중등',teacher:'유나 멘토',major:'과학교육 전공',desc:'일상 속 과학 원리를 쉽고 재미있게 이해해요.',day:'화요일',time:'오후 5시',paid:false,rate:0,color:'blue',symbol:'⚗',capacity:5,fee:300000,material:200000},
+{id:'coding',category:'디지털·창의',name:'처음 배우는 코딩',subject:'코딩',level:'초등·중등',teacher:'도현 멘토',major:'컴퓨터공학 전공',desc:'블록 코딩으로 나만의 간단한 작품을 만들어 봐요.',day:'목요일',time:'오후 6시',paid:true,rate:20000,color:'',symbol:'&lt;/&gt;',capacity:6,fee:600000},
+{id:'media',category:'디지털·창의',name:'디지털 콘텐츠 창작반',subject:'디지털',level:'중등·고등',teacher:'소연 멘토',major:'디지털콘텐츠 전공',desc:'이미지와 스토리 기획을 배우고 짧은 콘텐츠를 만들어 봐요.',day:'금요일',time:'저녁 7시',paid:true,rate:20000,color:'blue',symbol:'▧',capacity:5,fee:550000},
+{id:'study',category:'진로·성장',name:'나만의 학습 습관 만들기',subject:'학습 습관',level:'중등·고등',teacher:'은재 멘토',major:'교육학 전공',desc:'공부 계획을 세우고 나에게 맞는 복습 방법을 찾아봐요.',day:'일요일',time:'오후 2시',paid:false,rate:0,color:'',symbol:'✓',capacity:5,fee:250000},
+{id:'art',category:'디지털·창의',name:'그림으로 표현하는 이야기',subject:'미술',level:'초등·중등',teacher:'다온 멘토',major:'시각디자인 전공',desc:'그림과 다양한 재료로 나만의 이야기를 표현해요.',day:'토요일',time:'오전 11시',paid:false,rate:0,color:'gold',symbol:'✎',capacity:5,fee:300000,material:200000}
 ];
 const navIcons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21','M3 6H21V21H3ZM7 3V8M17 3V8M3 11H21M8 16L11 18L16 14','M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21A8 7 0 0 1 20 21'], STORAGE='ddokV4';
-const defaults=()=>({student:{},mentor:{},center:{math:true},company:{},attendance:[true,true,true,true,false],assignment:false,prefs:{subject:'전체',day:'전체'},work:'전체'});
-let s=defaults(),role=0,tab=0,timer;try{let v=JSON.parse(localStorage.getItem(STORAGE)||'null');if(v)s={...s,...v};else{let l=JSON.parse(localStorage.getItem('ddokV2')||'{}');['student','mentor','center','company'].forEach((k,a)=>['math','english'].forEach((id,b)=>{if(l[a+'-'+b])s[k][id]=true}))}}catch(e){}
+const defaults=()=>({student:{},mentor:{},center:{math:true},company:{},attendance:[true,true,true,true,false],assignment:false,prefs:{subject:'전체',day:'전체',level:'전체',time:'전체'},work:'전체',mentorCategory:'전체',centerCategory:'전체',centerStatus:'전체',companyCategory:'전체',companyStatus:'전체',companyBudget:'전체'});
+let s=defaults(),role=0,tab=0,timer;try{let v=JSON.parse(localStorage.getItem(STORAGE)||'null');if(v)s={...s,...v,prefs:{...s.prefs,...v.prefs}};else{let l=JSON.parse(localStorage.getItem('ddokV2')||'{}');['student','mentor','center','company'].forEach((k,a)=>['math','english'].forEach((id,b)=>{if(l[a+'-'+b])s[k][id]=true}))}}catch(e){}
 let main=document.querySelector('main'),nav=document.querySelector('nav'),sel=document.querySelector('#role'),modal=document.querySelector('#modal');
 const key=()=>['student','mentor','center','company'][role], state=(p)=>!!s[key()][p.id], save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(s))}catch(e){}};
 const money=n=>n.toLocaleString('ko-KR')+'원', get=id=>P.find(p=>p.id===id), count=k=>Object.values(s[k]).filter(Boolean).length, attendCount=()=>s.attendance.filter(Boolean).length;
@@ -68,7 +74,7 @@ function go(n){tab=n;render();window.scrollTo(0,0)}
 function metric(title,val,desc=''){return '<div class="card stat"><small>'+title+'</small><strong>'+val+'</strong><small>'+desc+'</small></div>'}
 function titleFor(p){return role===0?p.subject+' 멘토링':role===1?(p.paid?'유급 · ':'봉사 · ')+p.name:p.name}
 function roleStatus(p){if(!state(p))return '';return ['신청 완료','지원 완료','운영 중','관심 등록'][role]}
-function score(p){return 0+(s.prefs.subject==='전체'||s.prefs.subject===p.subject?50:0)+(s.prefs.day==='전체'||s.prefs.day===p.day?50:0)}
+function score(p){let tests=[[s.prefs.subject,p.subject===s.prefs.subject],[s.prefs.day,p.day===s.prefs.day],[s.prefs.level,p.level.split('·').includes(s.prefs.level)],[s.prefs.time,p.time.startsWith(s.prefs.time)]].filter(([v])=>v!=='전체');return tests.length?Math.round(tests.filter(([,ok])=>ok).length/tests.length*100):100}
 function program(p,recommend=false){let caption=role===0?p.teacher+' · '+p.level+' · 무료':role===1?(p.paid?'시간당 '+money(p.rate):'봉사시간 기관 확인')+' · '+p.day:role===2?'4주 · 최대 '+p.capacity+'명':money(p.fee)+' · '+p.capacity+'명 지원 예시';return '<button class="card program" onclick="detail(\''+p.id+'\')"><span class="tile '+p.color+'">'+p.symbol+'</span><span class="grow"><strong class="program-title">'+titleFor(p)+'</strong><small>'+caption+'</small>'+(role===0&&p.id==='math'&&s.assignment&&s.center.math?badge('기관 멘토 배정 완료'):(roleStatus(p)?badge(roleStatus(p)):(recommend?badge('조건 적합도 '+score(p)+'%'):'')))+'</span><span class="chev">›</span></button>'}
 function banner(){let d=R[role];return '<div class="eyebrow">'+d.name+' · 체험 모드</div><h1>'+d.title+'</h1><div class="hero"><img alt="'+d.name+' 캐릭터 배너" src="'+HERO[role]+'"><div class="hero-copy"><h2>'+d.sub+'</h2><p>'+d.desc+'</p>'+btn(d.action,'go('+(role===3?2:1)+')')+'</div></div>'}
 function note(t){return '<div class="note"><b>ⓘ</b><span>'+t+'</span></div>'}
@@ -77,18 +83,30 @@ if(role===0)mini=metric('신청한 수업',count('student')+'개','내 수업에
 if(role===1)mini=metric('지원한 활동',count('mentor')+'개','유급 · 교육봉사')+metric('활동기간','4주','유연한 일정');
 if(role===2)mini=metric('운영 프로그램',count('center')+'개','개설된 수업')+metric('등록 신청',count('student')+'건','청소년 계정 기준');
 if(role===3)mini=metric('학습 기회','5명','시범 운영 예시')+metric('이번 회차 출석',attendCount()+'/5명','가상 데이터');
-return banner()+section('한눈에 보는 현황')+'<div class="stats">'+mini+'</div>'+section(r.head,'go(1)')+P.slice(0,2).map(p=>program(p)).join('')+(role===3?impact():role===1?note('유급 활동은 지도 역량과 일정이 적합한 후보 중 경제적 지원이 필요한 대학생에게 우선 기회를 제공합니다.'):role===2?note('현황과 출결은 후원기업의 성과 보고서와 연결됩니다.'):note('청소년 수업은 기관의 관리·감독을 전제로 합니다.'))}
+return banner()+section('한눈에 보는 현황')+'<div class="stats">'+mini+'</div>'+section(r.head,'go(1)')+P.slice(0,3).map(p=>program(p)).join('')+(role===3?impact():role===1?note('유급 활동은 지도 역량과 일정이 적합한 후보 중 경제적 지원이 필요한 대학생에게 우선 기회를 제공합니다.'):role===2?note('현황과 출결은 후원기업의 성과 보고서와 연결됩니다.'):note('청소년 수업은 기관의 관리·감독을 전제로 합니다.'))}
 function pills(opts,value,fn){return '<div class="filter">'+opts.map(x=>btn(x,fn+"('"+x+"')",'pill'+(value===x?' active':''))).join('')+'</div>'}
 function setPref(k,v){s.prefs[k]=v;save();render()}
 function setWork(v){s.work=v;save();render()}
-function find(){if(role===0){let list=[...P].sort((a,b)=>score(b)-score(a));return '<h1>내게 맞는 멘토 찾기</h1>'+card('<h3>어떤 수업이 필요해요?</h3><div class="field"><span>배우고 싶은 과목</span>'+pills(['전체','수학','영어','진로'],s.prefs.subject,"prefSubject")+'</div><div class="field"><span>가능한 요일</span>'+pills(['전체','수요일','토요일'],s.prefs.day,"prefDay")+'</div>')+section('맞춤 추천 결과')+note('과목과 요일의 일치 여부로 계산한 시연용 적합도예요. 전체는 제한 없음을 뜻해요.')+list.map(p=>program(p,true)).join('')}
-if(role===1){let list=P.filter(p=>s.work==='전체'||(s.work==='유급'&&p.paid)||(s.work==='교육봉사'&&!p.paid));return '<h1>함께할 교육 활동</h1>'+pills(['전체','유급','교육봉사'],s.work,'setWork')+list.map(p=>program(p)).join('')+card('<h3>유급 멘토 우선 배정</h3><p>지도 역량, 과목, 시간의 적합성을 먼저 확인한 뒤 경제적 지원 필요도를 고려해요.</p><div class="divider"></div><h3>교육봉사</h3><p>활동 전 인증기관의 봉사시간 인정 여부를 확인합니다.</p>')+note('지원구간은 개인정보로 비공개 처리해야 하므로 이 프로토타입에서는 실제 구간을 수집하지 않습니다.')}
-if(role===2)return '<h1>교육 프로그램 개설</h1><p>필요한 프로그램을 선택하고 4주 과정의 모집을 시작해 보세요.</p>'+section('프로그램 선택')+P.map(p=>program(p)).join('')+note('기관 담당자가 지도 역량 확인 및 안전한 수업 운영을 관리합니다.');
-return '<h1>교육 후원 프로그램</h1><p>교육 기회와 대학생 활동비를 지원하는 프로그램이에요. 제안 금액은 가상의 시연 예시입니다.</p>'+P.map(p=>program(p)).join('')+impact()}
-function prefSubject(v){setPref('subject',v)}function prefDay(v){setPref('day',v)}
-function detail(id){let p=get(id),d=R[role],active=state(p);let extra=role===0?'<div class="row"><span class="avatar">✦</span><div class="grow"><h3>'+p.teacher+'</h3><small>'+p.major+' · 가상 확인 완료</small></div></div>':role===1?(p.paid?note('유급 후보의 참여 가능 시간과 지도 역량을 확인하고, 경제적 지원이 필요한 후보를 우선 배정합니다.'):note('실제 봉사시간 인증은 연계 기관 기준을 따릅니다.')):role===2?note('모집 후 멘토 적합도 확인과 기관의 감독을 거쳐 배정합니다.'):card('<h3>예시 운영 예산</h3><div class="kv"><span>'+(p.paid?'멘토 활동비':'교육 자료·교구')+'</span><b>'+money(p.paid?400000:150000)+'</b></div><div class="kv"><span>운영·관리비</span><b>'+money(p.fee-(p.paid?400000:150000))+'</b></div><div class="kv"><span>총 지원 규모</span><b>'+money(p.fee)+'</b></div>');
+const categories=['전체','교과 학습','디지털·창의','진로·성장'];
+function setFilter(k,v){s[k]=v;save();render()}
+function setMentorCategory(v){setFilter('mentorCategory',v)}
+function setCenterCategory(v){setFilter('centerCategory',v)}
+function setCenterStatus(v){setFilter('centerStatus',v)}
+function setCompanyCategory(v){setFilter('companyCategory',v)}
+function setCompanyStatus(v){setFilter('companyStatus',v)}
+function setCompanyBudget(v){setFilter('companyBudget',v)}
+function filterField(label,opts,value,fn){return '<div class="field"><span>'+label+'</span>'+pills(opts,value,fn)+'</div>'}
+function results(list,recommend=false){return '<p style="margin:8px 2px 12px">총 '+list.length+'개 프로그램</p>'+(list.length?list.map(p=>program(p,recommend)).join(''):card('<div class="empty"><h3>해당 조건의 프로그램이 없어요.</h3><p>다른 조건을 선택해 보세요.</p></div>'))}
+function find(){
+if(role===0){let list=[...P].sort((a,b)=>score(b)-score(a));return '<h1>내게 맞는 멘토 찾기</h1>'+card('<h3>어떤 수업이 필요해요?</h3>'+filterField('배우고 싶은 과목',['전체','수학','영어','국어','과학','코딩','디지털','미술','진로','학습 습관'],s.prefs.subject,'prefSubject')+filterField('가능한 요일',['전체','월요일','화요일','수요일','목요일','금요일','토요일','일요일'],s.prefs.day,'prefDay')+filterField('학년',['전체','초등','중등','고등'],s.prefs.level,'prefLevel')+filterField('가능한 시간대',['전체','오전','오후','저녁'],s.prefs.time,'prefTime'))+section('맞춤 추천 결과')+note('선택한 과목·요일·학년·시간대와 일치하는 정도를 기준으로 정렬합니다. 전체는 제한 없음을 뜻해요. 적합도는 시연용 수치입니다.')+results(list,true)}
+if(role===1){let list=P.filter(p=>(s.work==='전체'||(s.work==='유급'&&p.paid)||(s.work==='교육봉사'&&!p.paid))&&(s.mentorCategory==='전체'||p.category===s.mentorCategory));return '<h1>함께할 교육 활동</h1>'+card(filterField('활동 유형',['전체','유급','교육봉사'],s.work,'setWork')+filterField('교육 분야',categories,s.mentorCategory,'setMentorCategory'))+results(list)+card('<h3>유급 멘토 우선 배정</h3><p>지도 역량, 과목, 시간의 적합성을 먼저 확인한 뒤 경제적 지원 필요도를 고려해요.</p><div class="divider"></div><h3>교육봉사</h3><p>활동 전 인증기관의 봉사시간 인정 여부를 확인합니다.</p>')+note('지원구간은 개인정보로 비공개 처리해야 하므로 이 프로토타입에서는 실제 구간을 수집하지 않습니다.')}
+if(role===2){let list=P.filter(p=>(s.centerCategory==='전체'||p.category===s.centerCategory)&&(s.centerStatus==='전체'||(s.centerStatus==='운영 중'?!!s.center[p.id]:!s.center[p.id])));return '<h1>교육 프로그램 개설</h1><p>필요한 프로그램을 선택하고 4주 과정의 모집을 시작해 보세요.</p>'+card(filterField('교육 분야',categories,s.centerCategory,'setCenterCategory')+filterField('운영 상태',['전체','개설 가능','운영 중'],s.centerStatus,'setCenterStatus'))+section('프로그램 선택')+results(list)+note('기관 담당자가 지도 역량 확인 및 안전한 수업 운영을 관리합니다.')}
+let list=P.filter(p=>(s.companyCategory==='전체'||p.category===s.companyCategory)&&(s.companyStatus==='전체'||(s.companyStatus==='관심 등록'?!!s.company[p.id]:!s.company[p.id]))&&(s.companyBudget==='전체'||(s.companyBudget==='30만원 이하'&&p.fee<=300000)||(s.companyBudget==='30~50만원'&&p.fee>300000&&p.fee<=500000)||(s.companyBudget==='50만원 초과'&&p.fee>500000)));return '<h1>교육 후원 프로그램</h1><p>교육 기회와 대학생 활동비를 지원하는 프로그램이에요. 제안 금액은 가상의 시연 예시입니다.</p>'+card(filterField('후원 분야',categories,s.companyCategory,'setCompanyCategory')+filterField('예상 지원 예산',['전체','30만원 이하','30~50만원','50만원 초과'],s.companyBudget,'setCompanyBudget')+filterField('등록 상태',['전체','관심 등록','미등록'],s.companyStatus,'setCompanyStatus'))+results(list)+impact()}
+function prefSubject(v){setPref('subject',v)}function prefDay(v){setPref('day',v)}function prefLevel(v){setPref('level',v)}function prefTime(v){setPref('time',v)}
+function directCost(p){return p.paid?p.rate*p.capacity*4:(p.material||150000)}
+function detail(id){let p=get(id),d=R[role],active=state(p);let extra=role===0?'<div class="row"><span class="avatar">✦</span><div class="grow"><h3>'+p.teacher+'</h3><small>'+p.major+' · 가상 확인 완료</small></div></div>':role===1?(p.paid?note('유급 후보의 참여 가능 시간과 지도 역량을 확인하고, 경제적 지원이 필요한 후보를 우선 배정합니다.'):note('실제 봉사시간 인증은 연계 기관 기준을 따릅니다.')):role===2?note('모집 후 멘토 적합도 확인과 기관의 감독을 거쳐 배정합니다.'):card('<h3>예시 운영 예산</h3><div class="kv"><span>'+(p.paid?'멘토 활동비':'교육 자료·교구')+'</span><b>'+money(directCost(p))+'</b></div><div class="kv"><span>운영·관리비</span><b>'+money(p.fee-directCost(p))+'</b></div><div class="kv"><span>총 지원 규모</span><b>'+money(p.fee)+'</b></div>');
 let texts=[['수업 신청하기','수업 신청 취소'],['활동 지원하기','활동 지원 취소'],['모집 시작하기','모집 종료하기'],['후원 관심 등록','관심 등록 취소']][role];
-modal.innerHTML='<div class="row">'+badge('시연 프로그램','gray')+'<button class="close" onclick="modal.close()" aria-label="닫기">×</button></div><h2>'+titleFor(p)+'</h2><p>'+p.desc+'</p><div class="tags">'+badge(p.level)+badge(p.day+' '+p.time,'gray')+badge('4주 과정','gray')+'</div><div class="divider"></div>'+extra+'<div class="kv"><span>연계 기관</span><b>새봄지역아동센터 (가상)</b></div><div class="kv"><span>수업료</span><b>'+(role===0?'무료':role===1?(p.paid?'시간당 '+money(p.rate):'교육봉사'):role===2?'기업·기관 연계':money(p.fee)+' (예시)')+'</b></div><div class="actions">'+btn(active?texts[1]:texts[0],"toggle('"+p.id+"')",active?'secondary':'cta')+btn('닫기','modal.close()','secondary')+'</div>';modal.showModal()}
+modal.innerHTML='<div class="row">'+badge('시연 프로그램','gray')+'<button class="close" onclick="modal.close()" aria-label="닫기">×</button></div><h2>'+titleFor(p)+'</h2><p>'+p.desc+'</p><div class="tags">'+badge(p.category)+badge(p.level)+badge(p.day+' '+p.time,'gray')+badge('4주 과정','gray')+'</div><div class="divider"></div>'+extra+'<div class="kv"><span>연계 기관</span><b>새봄지역아동센터 (가상)</b></div><div class="kv"><span>'+['수업료','활동 보상','교육비 조달','예상 지원액'][role]+'</span><b>'+(role===0?'무료':role===1?(p.paid?'시간당 '+money(p.rate):'교육봉사'):role===2?'기업·기관 연계':money(p.fee)+' (예시)')+'</b></div><div class="actions">'+btn(active?texts[1]:texts[0],"toggle('"+p.id+"')",active?'secondary':'cta')+btn('닫기','modal.close()','secondary')+'</div>';modal.showModal()}
 function toggle(id){let p=get(id),k=key(),was=!!s[k][id];s[k][id]=!was;if(k==='center'&&id==='math'&&was)s.assignment=false;save();modal.close();go(2);notify(was?'체험 기록을 취소했어요.':'체험 기록을 등록했어요.')}
 function impact(){return card('<div class="banner-label">'+badge('SDG 4')+badge('SDG 8')+badge('SDG 10')+'</div><h3>함께 만드는 사회적 가치</h3><p>청소년의 무료 배움, 대학생의 정당한 보상, 교육 기회의 격차 완화를 연결합니다.</p>')}
 function empty(){return '<div class="card empty"><h3>아직 등록된 활동이 없어요.</h3><p>추천 프로그램에서 원하는 활동을 골라보세요.</p>'+btn(R[role].action,'go(1)')+'</div>'}
